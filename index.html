@@ -4,66 +4,66 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Meet the tiny plastic dinosaurs made for big adventures.">
-  <meta name="theme-color" content="#f8f7f2">
+  <meta name="theme-color" content="#f7f5ef">
   <title>Tiny Time — Little dinos, big adventures</title>
   <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="css/styles.css">
   <script src="js/layout.js" defer></script>
 </head>
-<body class="d-flex min-vh-100 flex-column">
+<body>
   <div id="nav"></div>
-  <main class="flex-grow-1">
-    <section class="container py-5">
-      <div class="py-2">
-        <p class="text-body-secondary small mb-2">A pocket-sized prehistoric world</p>
-        <h1 class="h1 fw-semibold">Little dinos. Big adventures.</h1>
-        <p class="text-body-secondary mb-4">Meet the tiny plastic friends ready to stomp, snack, and make themselves at home on your shelf.</p>
-        <a class="btn btn-success" href="#collection">Meet the herd</a>
+  <main>
+    <section class="hero-banner border-bottom py-5">
+      <img src="images/background_02.jpg" alt="" aria-hidden="true" class="hero-banner-bg">
+      <div class="container py-4">
+        <p class="text-uppercase small text-muted mb-2">A pocket-sized prehistoric world</p>
+        <h1 class="display-4 fw-bold mb-3">Little dinos. Big adventures.</h1>
+        <p class="lead text-muted mb-4" style="max-width: 600px;">Meet the tiny plastic friends ready to stomp, snack, and make themselves at home on your shelf.</p>
+        <a class="btn btn-dark" href="#collection">Meet the herd</a>
       </div>
     </section>
 
-    <section class="container pb-5" id="collection">
-      <div class="d-flex flex-wrap align-items-end justify-content-between gap-2 mb-3">
-        <div>
-          <p class="text-body-secondary small mb-1">Choose your dino</p>
-          <h2 class="h3 mb-0">The mini herd</h2>
-        </div>
-        <p class="text-body-secondary small mb-0">Example catalog for the storefront layout.</p>
-      </div>
+    <section class="bg-light border-top border-bottom py-3"></section>
 
-      <form id="filters" class="row g-2 align-items-end mb-3" role="search">
-        <div class="col-12 col-md-4">
-          <label class="form-label" for="q">Search</label>
-          <input type="search" id="q" class="form-control" placeholder="Search dinosaurs" autocomplete="off">
+    <section class="container py-5" id="collection">
+      <div class="mb-4">
+        <p class="text-uppercase small text-muted mb-1">Choose your dino</p>
+        <h2 class="h2 mb-1">Meet the mini herd</h2>
+        <p class="text-muted mb-0">The classics, the curious ones, and the little legends.</p>
+      </div>
+      <form id="filters" class="row g-2 mb-4" role="search">
+        <div class="col-md-4">
+          <label class="visually-hidden" for="q">Search the herd</label>
+          <input type="search" id="q" class="form-control" placeholder="Search the herd" autocomplete="off">
         </div>
-        <div class="col-6 col-md-2">
-          <label class="form-label" for="category">Type</label>
+        <div class="col-md-3">
+          <label class="visually-hidden" for="category">Filter by category</label>
           <select id="category" class="form-select">
             <option value="">All dinos</option>
-            <option value="Predator">Predators</option>
-            <option value="Herbivore">Plant eaters</option>
+            <option value="Predator">Predator</option>
+            <option value="Herbivore">Herbivore</option>
           </select>
         </div>
-        <div class="col-6 col-md-2">
-          <label class="form-label" for="maxPrice">Max price</label>
-          <input type="number" id="maxPrice" class="form-control" min="0" step="0.01" placeholder="Any price">
+        <div class="col-md-2">
+          <label class="visually-hidden" for="maxPrice">Maximum price</label>
+          <input type="number" id="maxPrice" class="form-control" placeholder="Max price" min="0" step="0.01">
         </div>
-        <div class="col-8 col-md-2">
-          <label class="form-label" for="sort">Sort by</label>
+        <div class="col-md-2">
+          <label class="visually-hidden" for="sort">Sort the herd</label>
           <select id="sort" class="form-select">
             <option value="name">Name A–Z</option>
             <option value="price_asc">Price: low to high</option>
             <option value="price_desc">Price: high to low</option>
           </select>
         </div>
-        <div class="col-4 col-md-2 d-grid">
-          <button class="btn btn-outline-success" type="submit">Filter</button>
+        <div class="col-md-1 d-grid">
+          <button class="btn btn-dark" type="submit">Go</button>
         </div>
       </form>
-
-      <p class="small text-body-secondary" id="results-count" aria-live="polite">Our favorite little legends</p>
-      <div id="results" class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-3"></div>
+      <p class="small text-muted" id="results-count" aria-live="polite">Our favorite little legends</p>
+      <div id="results" class="row row-cols-1 row-cols-sm-2 row-cols-md-3 g-4"></div>
     </section>
+
   </main>
   <div id="footer"></div>
 </body>

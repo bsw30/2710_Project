@@ -1,8 +1,29 @@
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    scroll-behavior: auto !important;
-    transition-duration: 0.01ms !important;
-  }
+:root {
+  --paper: #f7f5ef;
+  --surface: #fffefa;
+  --ink: #212b22;
+  --muted: #72796f;
+  --line: #e8e5db;
+  --green: #315b3a;
+  --green-dark: #25452d;
 }
+
+html { scroll-behavior: smooth; scroll-padding-top: 88px; }
+body { min-height: 100vh; display: flex; flex-direction: column; background: var(--paper); color: var(--ink); font-size: 15px; }
+main { flex: 1; }
+a { color: inherit; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible { outline: 3px solid rgb(223 120 92 / 65%); outline-offset: 2px; }
+
+.hero-banner { position: relative; overflow: hidden; }
+.hero-banner-bg { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0.25; pointer-events: none; }
+.hero-banner > .container { position: relative; }
+
+.card { border-color: var(--line); background: var(--surface); }
+.form-control, .form-select { border-color: #deded5; background-color: var(--surface); box-shadow: none !important; }
+.form-control:focus, .form-select:focus { border-color: var(--green); }
+.btn-dark { border-color: var(--green); background: var(--green); }
+.btn-dark:hover, .btn-dark:focus { border-color: var(--green-dark); background: var(--green-dark); }
+.btn-outline-dark { border-color: var(--green); color: var(--green); }
+.btn-outline-dark:hover, .btn-outline-dark:focus { border-color: var(--green); background: var(--green); color: #fff; }
+.table { --bs-table-bg: transparent; --bs-table-striped-bg: #f4f2eb; color: var(--ink); font-size: 13px; }
+.table thead th { border-bottom-color: var(--line); color: var(--muted); font-size: 11px; letter-spacing: .06em; text-transform: uppercase; }

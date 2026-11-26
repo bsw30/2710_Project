@@ -11,36 +11,35 @@ const navRoot = document.querySelector("#nav");
 
 if (navRoot) {
   navRoot.innerHTML = `
-    <header class="bg-body border-bottom">
-      <nav class="navbar navbar-expand-lg" aria-label="Main navigation">
-        <div class="container flex-wrap gap-2">
-          <a class="navbar-brand fw-semibold" href="index.html">Tiny Time</a>
-          <div class="navbar-nav flex-row flex-wrap gap-2">
-            ${navigation
-              .map(({ href, label }) => `<a class="nav-link${currentPage === href ? " active" : ""}" href="${href}"${currentPage === href ? ' aria-current="page"' : ""}>${label}</a>`)
-              .join("")}
-          </div>
+    <nav class="navbar navbar-expand bg-light border-bottom" aria-label="Main navigation">
+      <div class="container">
+        <a class="navbar-brand fw-bold" href="index.html">Tiny Time</a>
+        <div class="navbar-nav ms-auto flex-wrap">
+          ${navigation
+            .map(({ href, label }) => `<a class="nav-link${currentPage === href ? " active fw-semibold" : ""}" href="${href}"${currentPage === href ? ' aria-current="page"' : ""}>${label}</a>`)
+            .join("")}
         </div>
-      </nav>
-    </header>`;
+      </div>
+    </nav>`;
 }
 
 const footerRoot = document.querySelector("#footer");
 if (footerRoot) {
   footerRoot.innerHTML = `
-    <footer class="bg-body border-top">
-      <div class="container py-3 d-flex flex-wrap justify-content-between gap-2">
-        <a class="link-dark link-underline-opacity-0" href="index.html">Tiny Time</a>
-        <small class="text-body-secondary">Little dinos. Big adventures. · © ${new Date().getFullYear()}</small>
+    <footer class="border-top py-4 mt-5 text-muted small">
+      <div class="container d-flex flex-wrap justify-content-between align-items-center gap-2">
+        <a class="fw-bold text-dark text-decoration-none" href="index.html">Tiny Time</a>
+        <span>Little dinos. Big adventures.</span>
+        <span>© ${new Date().getFullYear()} Tiny Time</span>
       </div>
     </footer>`;
 }
 
 const products = [
-  { name: "Tyrannosaurus rex", kind: "Predator", price: 6, tag: "The classic" },
-  { name: "Triceratops", kind: "Herbivore", price: 7, tag: "Gentle giant" },
-  { name: "Stegosaurus", kind: "Herbivore", price: 6, tag: "A little spiky" },
-  { name: "Velociraptor", kind: "Predator", price: 5, tag: "Quick thinker" },
+  { productId: 1, name: "Tyrannosaurus rex", category: "Predator", price: 6},
+  { productId: 2, name: "Triceratops", category: "Herbivore", price: 7, image: "images/tric_01.jpg"},
+  { productId: 3, name: "Stegosaurus", category: "Herbivore", price: 6, image: "images/steg_01.jpg"},
+  { productId: 4, name: "Velociraptor", category: "Predator", price: 5},
 ];
 
 const results = document.querySelector("#results");
@@ -59,31 +58,41 @@ if (results && filterForm) {
     const maxPrice = Number(maxPriceInput.value);
     const hasMaxPrice = maxPriceInput.value !== "";
     const sort = sortSelect.value;
+
     const visibleProducts = products
       .filter((product) => product.name.toLocaleLowerCase().includes(query))
-      .filter((product) => !category || product.kind === category)
+      .filter((product) => !category || product.category === category)
       .filter((product) => !hasMaxPrice || product.price <= maxPrice)
-      .sort((first, second) => {
-        if (sort === "price_asc") return first.price - second.price;
-        if (sort === "price_desc") return second.price - first.price;
-        return first.name.localeCompare(second.name);
+      .sort((a, b) => {
+        if (sort === "price_asc") return a.price - b.price;
+        if (sort === "price_desc") return b.price - a.price;
+        return a.name.localeCompare(b.name);
       });
 
     countLabel.textContent = visibleProducts.length
       ? `${visibleProducts.length} little ${visibleProducts.length === 1 ? "legend" : "legends"}`
-      : "No dinos found. Try a different search.";
+      : "No dinos found — try a different search.";
 
-    results.innerHTML = visibleProducts.map((product) => `
-      <article class="col">
-        <div class="card h-100">
-          <div class="card-body d-flex flex-column">
-            <span class="badge text-bg-light align-self-start mb-3">${product.kind}</span>
-            <h3 class="h5 card-title">${product.name}</h3>
-            <p class="card-text text-body-secondary small">${product.tag}</p>
-            <p class="fw-semibold mb-0 mt-auto">$${product.price.toFixed(2)}</p>
+    results.innerHTML = visibleProducts.map((product) => {
+      const media = product.image
+        ? `<img src="${product.image}" alt="${product.name}" class="card-img-top border-bottom" style="height: 160px; object-fit: cover;">`
+        : `<div class="bg-light border-bottom d-flex align-items-center justify-content-center text-muted" style="height: 160px;">${product.name}</div>`;
+      const meta = product.tag ? `${product.category} · ${product.tag}` : product.category;
+
+      return `
+      <div class="col">
+        <article class="card h-100 overflow-hidden">
+          ${media}
+          <div class="card-body d-flex justify-content-between align-items-start">
+            <div>
+              <p class="small text-muted mb-1">${meta}</p>
+              <h3 class="h5 mb-0">${product.name}</h3>
+            </div>
+            <span class="fw-semibold">$${product.price.toFixed(2)}</span>
           </div>
-        </div>
-      </article>`).join("");
+        </article>
+      </div>`;
+    }).join("");
   };
 
   filterForm.addEventListener("submit", (event) => event.preventDefault());
