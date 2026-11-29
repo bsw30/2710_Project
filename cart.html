@@ -8,17 +8,17 @@
     <title>Your cart | Tiny Time</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
     <link rel="stylesheet" href="css/styles.css" />
-    <script src="js/layout.js" defer></script>
+
 </head>
 <body>
     <div id="nav"></div>
- 
+
     <main class="container py-4">
         <h2>Your cart</h2>
         <div id="alerts"></div>
- 
+
         <div id="cart-area"></div>
- 
+
         <form id="checkout" class="card card-body mt-4" novalidate>
             <h4>Checkout</h4>
             <div class="row g-3">
@@ -27,10 +27,142 @@
                     <input type="number" class="form-control" id="customerId" min="1" required>
                     <div class="form-text">New? <a href="customers.html">Register first</a>.</div>
                 </div>
-                
+
             </div>
-            <button class="btn btn-success mt-3 align-self-start" type="submit" id="placeBtn">Place order</button>
+            <button class="btn btn-success mt-3 align-self-start" type="submit">Place order</button>
         </form>
     </main>
- 
+
     <div id="footer"></div>
+
+    <script src="js/tinytimedata.js" defer></script>
+    <script src="js/layout.js" defer></script>
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+            const alerts = document.querySelector("#alerts");
+            const cartArea = document.querySelector("#cart-area");
+            const checkoutForm = document.querySelector("#checkout");
+            const custInput = document.querySelector("#customerId");
+            custInput.value = TinyTimeData.shopperId;
+
+            const prodMap = new Map(TinyTimeData.products.map((p) => [p.productId, p]));
+
+            const renderCart = () => {
+                const cid = Number(custInput.value);
+                const items = TinyTimeData.cartItems.filter((ci) => ci.customerId === cid);
+                if (!items.length) {
+                    cartArea.innerHTML = `<div class="card card-body text-muted">No items in cart for Customer #${cid}.</div>`;
+                    return;
+                }
+
+                let total = 0;
+                const rows = items.map((ci) => {
+                    const p = prodMap.get(ci.productId);
+                    const sub = ci.quantity * p.price;
+                    total += sub;
+                    return `
+                        <tr>
+                            <td>${p.name}</td>
+                            <td>$${p.price.toFixed(2)}</td>
+                            <td>${p.stock}</td>
+                            <td style="width:110px;">
+                                <input type="number" min="0" value="${ci.quantity}" data-pid="${p.productId}" class="form-control form-control-sm qty-box">
+                            </td>
+                            <td>$${sub.toFixed(2)}</td>
+                            <td><button type="button" data-pid="${p.productId}" class="btn btn-sm btn-outline-danger rm-btn">Remove</button></td>
+                        </tr>`;
+                }).join("");
+
+                cartArea.innerHTML = `
+                    <div class="card card-body">
+                        <table class="table align-middle mb-2">
+                            <thead><tr><th>Dino</th><th>Price</th><th>Stock</th><th>Qty</th><th>Subtotal</th><th></th></tr></thead>
+                            <tbody>${rows}</tbody>
+                        </table>
+                        <div class="text-end fw-semibold">Total: $${total.toFixed(2)}</div>
+                    </div>`;
+            };
+
+            custInput.addEventListener("input", () => {
+                TinyTimeData.shopperId = Number(custInput.value);
+                TinyTimeData.save();
+                renderCart();
+            });
+
+            cartArea.addEventListener("change", (e) => {
+                if (!e.target.classList.contains("qty-box")) return;
+                const cid = Number(custInput.value);
+                const pid = Number(e.target.dataset.pid);
+                const qty = Number(e.target.value);
+                const p = prodMap.get(pid);
+                if (qty < 0 || qty > p.stock) {
+                    alerts.innerHTML = `<div class="alert alert-danger">Invalid quantity or exceeds stock (${p.stock}).</div>`;
+                    renderCart();
+                    return;
+                }
+                const idx = TinyTimeData.cartItems.findIndex((ci) => ci.customerId === cid && ci.productId === pid);
+                if (qty === 0) TinyTimeData.cartItems.splice(idx, 1);
+                else TinyTimeData.cartItems[idx].quantity = qty;
+                TinyTimeData.save();
+                renderCart();
+            });
+
+            cartArea.addEventListener("click", (e) => {
+                if (!e.target.classList.contains("rm-btn")) return;
+                const cid = Number(custInput.value);
+                const pid = Number(e.target.dataset.pid);
+                TinyTimeData.cartItems = TinyTimeData.cartItems.filter((ci) => !(ci.customerId === cid && ci.productId === pid));
+                TinyTimeData.save();
+                renderCart();
+            });
+
+            checkoutForm.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const cid = Number(custInput.value);
+                const cust = TinyTimeData.customers.find((c) => c.customerId === cid);
+                const items = TinyTimeData.cartItems.filter((ci) => ci.customerId === cid);
+                if (!cust || !items.length) {
+                    alerts.innerHTML = `<div class="alert alert-danger">Select a valid customer with items in cart.</div>`;
+                    return;
+                }
+                for (const ci of items) {
+                    const p = prodMap.get(ci.productId);
+                    if (!p.active || ci.quantity > p.stock) {
+                        alerts.innerHTML = `<div class="alert alert-danger">Cannot place order: check stock or active status for ${p.name}.</div>`;
+                        return;
+                    }
+                }
+
+                const nextOrderId = TinyTimeData.orders.reduce((m, o) => Math.max(m, o.orderId), 0) + 1;
+                TinyTimeData.orders.push({
+                    orderId: nextOrderId,
+                    orderDate: new Date().toISOString().slice(0, 10),
+                    customerId: cid,
+                    salespersonId: TinyTimeData.salespersons[0].salespersonId
+                });
+
+                let nextItemId = TinyTimeData.orderItems.reduce((m, oi) => Math.max(m, oi.orderItemId), 0) + 1;
+                for (const ci of items) {
+                    const p = prodMap.get(ci.productId);
+                    TinyTimeData.orderItems.push({
+                        orderItemId: nextItemId++,
+                        orderId: nextOrderId,
+                        productId: p.productId,
+                        quantity: ci.quantity,
+                        unitPrice: p.price,
+                        unitCost: p.cost
+                    });
+                    p.stock -= ci.quantity;
+                }
+
+                TinyTimeData.cartItems = TinyTimeData.cartItems.filter((ci) => ci.customerId !== cid);
+                TinyTimeData.save();
+                renderCart();
+                alerts.innerHTML = `<div class="alert alert-success">Order #${nextOrderId} placed for ${cust.name}.</div>`;
+            });
+
+            renderCart();
+        });
+    </script>
+</body>
+</html>

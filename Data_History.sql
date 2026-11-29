@@ -39,20 +39,22 @@ INSERT INTO Administrator (adminId, username, email, passwordHash, accessLevel) 
 (1, 'tinyadmin',   'admin@tinytime.co', '$2b$12$AhGP8ss/ER9q6pX.wG7Ok.ekwRQa27cXdkkF/8epkcgS/K4A6Lg6e', 'owner'),
 (2, 'stockkeeper', 'stock@tinytime.co', '$2b$12$Pfq9j7ljMNakCoW8lYlJieP2yh/R0Phc8K3AkPZF8LPWZi8zcSKLG', 'staff');
 -- UPDATE THIS WITH FINAL STOCK
+
 INSERT INTO Product (productId, name, category, description, price, cost, stock, imageUrl, adminId) VALUES
-( 1, 'Tyrannosaurus rex', 'Predator',  'The tiny tyrant with a big roar. Hand-painted 2-inch figure.',          6.00, 2.40, 148, NULL,                 1),  -- ends at 40
-( 2, 'Triceratops',       'Herbivore', 'Three horns, one big heart. A sturdy shelf guardian.',                 7.00, 2.80, 103, 'images/tric_01.jpg', 1),  -- ends at 35
-( 3, 'Stegosaurus',       'Herbivore', 'Plates up, tail spikes ready. Gentle, but not a pushover.',            6.00, 2.30,  56, 'images/steg_01.jpg', 1),  -- ends at 30
-( 4, 'Velociraptor',      'Predator',  'Small, speedy, and always plotting something.',                        5.00, 1.90,  82, NULL,                 1),  -- ends at 28
-( 5, 'Spinosaurus',       'Predator',  'Sail-backed river hunter with a flair for drama.',                     7.00, 2.90,  48, NULL,                 2),  -- ends at 22
-( 6, 'Brachiosaurus',     'Herbivore', 'The tallest little legend. Reaches the top shelf with ease.',          8.00, 3.40,  37, NULL,                 2),  -- ends at 18
-( 7, 'Ankylosaurus',      'Herbivore', 'Armored from nose to club tail. Excellent desk bodyguard.',            6.00, 2.50,  52, NULL,                 2),  -- ends at 25
-( 8, 'Allosaurus',        'Predator',  'The Jurassic original apex predator, now pocket-sized.',               6.00, 2.60,  37, NULL,                 2),  -- ends at 20
-( 9, 'Pteranodon',        'Flyer',     'Wings wide, crest high. Hangs out above the herd.',                    5.00, 1.80,  90, NULL,                 1),  -- ends at 30
-(10, 'Quetzalcoatlus',    'Flyer',     'As tall as a giraffe in real life. Delightfully tiny here.',           7.00, 3.10,  35, NULL,                 1),  -- ends at 4  (low stock)
-(11, 'Mosasaurus',        'Swimmer',   'Ruler of the ancient seas, now ruler of the bathtub.',                 8.00, 3.50,  31, NULL,                 2),  -- ends at 9  (low stock)
-(12, 'Plesiosaurus',      'Swimmer',   'Long neck, four flippers, endless curiosity.',                         6.00, 2.40,  46, NULL,                 2),  -- ends at 16
-(13, 'Dilophosaurus',     'Predator',  'Frilled and fabulous. Retired from the catalog in November.',          5.00, 2.00,  25, NULL,                 1);  -- ends at 6, then retired
+( 1, 'Tyrannosaurus rex', 'Carnivore',  'The tiny tyrant with a big roar. Hand-painted 2-inch figure.',          6.00, 2.40, 40, 'images/tyran_01.jpg',                 1),  -- ends at 40
+( 2, 'Triceratops',       'Herbivore', 'Three horns, one big heart. A sturdy shelf guardian.',                 7.00, 2.80, 35, 'images/tric_01.jpg',                     1),  -- ends at 35
+( 3, 'Stegosaurus',       'Herbivore', 'Plates up, tail spikes ready. Gentle, but not a pushover.',            6.00, 2.30,  30, 'images/steg_01.jpg',                     1),  -- ends at 30
+( 4, 'Velociraptor',      'Carnivore',  'Small, speedy, and always plotting something.',                        5.00, 1.90,  28, 'images/veloc_01.jpg',                 1),  -- ends at 28
+( 5, 'Spinosaurus',       'Carnivore',  'Sail-backed river hunter with a flair for drama.',                     7.00, 2.90,  22, 'images/spino_01.jpg',                 2),  -- ends at 22
+( 6, 'Brachiosaurus',     'Herbivore', 'The tallest little legend. Reaches the top shelf with ease.',          8.00, 3.40,  18, 'images/brachio_01.jpg',                 2),  -- ends at 18
+( 7, 'Ankylosaurus',      'Herbivore', 'Armored from nose to club tail. Excellent desk bodyguard.',            6.00, 2.50,  25, 'images/ankylo_01.jpg',                 2),  -- ends at 25
+( 8, 'Allosaurus',        'Carnivore',  'The Jurassic original apex Carnivore, now pocket-sized.',               6.00, 2.60,  20, 'images/allo_01.jpg',                 2),  -- ends at 20
+( 9, 'Pteranodon',        'Flyer',     'Wings wide, crest high. Hangs out above the herd.',                    5.00, 1.80,  30, 'images/pteran_01.jpg',                 1),  -- ends at 30
+(10, 'Quetzalcoatlus',    'Flyer',     'As tall as a giraffe in real life. Delightfully tiny here.',           7.00, 3.10,  4, 'images/quetz_01.jpg',                 1),  -- ends at 4  (low stock)
+(11, 'Mosasaurus',        'Swimmer',   'Ruler of the ancient seas, now ruler of the bathtub.',                 8.00, 3.50,  9, 'images/mosas_01.jpg',                 2),  -- ends at 9  (low stock)
+(12, 'Plesiosaurus',      'Swimmer',   'Long neck, four flippers, endless curiosity.',                         6.00, 2.40,  16, 'images/plesi_01.jpg',                 2),  -- ends at 16
+(13, 'Dilophosaurus',     'Carnivore',  'Frilled and fabulous. Retired from the catalog in November.',          5.00, 2.00,  6, 'images/diloph_01.jpg',                 1);  -- ends at 6, then retired
+
 
 INSERT INTO Customer (customerId, name, street, city, state, zip, kind) VALUES
 ( 1, 'Melinda Wedde',               '412 Forbes Ave',        'Pittsburgh',   'PA', '15213', 'home'),

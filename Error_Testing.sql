@@ -83,13 +83,13 @@ CALL qa_check('T0', 'Fresh load: Quetzalcoatlus stock / orders / lines in Melind
               '4 / 30 / 2', CONCAT(@q0, ' / ', @orders0, ' / ', @melinda0));
 
 CALL qa_expect('T1', 'Price must be greater than 0', 3819, 'chk_product_price',
-    'INSERT INTO Product (name, category, price, cost, stock, adminId) VALUES (''Bad Price Dino'', ''Predator'', -1.00, 1.00, 5, 1)');
+    'INSERT INTO Product (name, category, price, cost, stock, adminId) VALUES (''Bad Price Dino'', ''Carnivore'', -1.00, 1.00, 5, 1)');
 CALL qa_expect('T2', 'Product names must be unique', 1062, 'uq_product_name',
     'INSERT INTO Product (name, category, price, cost, stock, adminId) VALUES (''Triceratops'', ''Herbivore'', 7.00, 2.80, 5, 1)');
 CALL qa_expect('T3', 'Stock can''t go below 0', 3819, 'chk_product_stock',
     'UPDATE Product SET stock = -5 WHERE productId = 1');
 CALL qa_expect('T4', 'Product must belong to a real administrator', 1452, 'fk_product_admin',
-    'INSERT INTO Product (name, category, price, cost, stock, adminId) VALUES (''Orphan Dino'', ''Predator'', 5.00, 2.00, 5, 99)');
+    'INSERT INTO Product (name, category, price, cost, stock, adminId) VALUES (''Orphan Dino'', ''Carnivore'', 5.00, 2.00, 5, 99)');
 CALL qa_expect('T5', 'Shipment must be at least 1 unit', 1644, 'Shipment quantity must be at least 1',
     'CALL sp_receive_shipment(1, 0)');
 CALL qa_expect('T6', 'Shipment for a product that doesn''t exist', 1644, 'No product with ID 999',
